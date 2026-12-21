@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://littlepeter52012.github.io/sitemap.xml
+Sitemap: https://littlepeter52012.github.io/agent-toolkit/sitemap.xml

@@ -1,6 +1,6 @@
 # Local-First Agent Toolkit — Official Website
 
-Live site: **https://littlepeter52012.github.io/**
+Live site: **https://littlepeter52012.github.io/agent-toolkit/**
 
 This repository hosts the static showcase and documentation hub for the **Local-First Agent Toolkit** — a modular, local-first suite of tools for developers running multiple AI coding agents side by side (`Agent Hub`, `agent-sync`, `agent-watchdog`, and `skill-router`).
 
