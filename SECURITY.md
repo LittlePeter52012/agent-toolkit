@@ -1,6 +1,6 @@
 # Security Policy
 
-This repository hosts the static public website and documentation hub for the **Local-First Agent Toolkit** (`https://littlepeter52012.github.io/agent-toolkit/`).
+This repository hosts the static public website and documentation hub for the **Local-First Agent Toolkit** (`https://agenttools.cc/`).
 
 ## Scope
 
