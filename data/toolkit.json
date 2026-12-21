@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "series": {
+    "id": "local-first-agent-toolkit",
+    "name": "Local-First Agent Toolkit",
+    "author": "LittlePeter52012",
+    "siteUrl": "https://littlepeter52012.github.io/",
+    "githubProfile": "https://github.com/LittlePeter52012",
+    "tagline": {
+      "en": "Configure once. Work across agents. Stay in control.",
+      "zh": "一次配置，多端协作，始终可控。"
+    },
+    "heroLead": {
+      "en": "A modular, zero-bloat suite of local-first tools for developers working across Claude Code, Codex, Antigravity, Cursor, Gemini CLI, and OpenCode. Your private setup stays on your machine; open-source CLIs share it, supervise long runs, and find the right skill.",
+      "zh": "一套面向多 AI 编程助手的本地优先、零臃肿开源工具箱（覆盖 Claude Code、Codex、Antigravity、Cursor、Gemini CLI、OpenCode 等）。你的私有配置安稳留在本机，开源工具负责跨端同步、长任务监军与本地技能发现。"
+    }
+  },
+  "pillars": [
+    {
+      "id": "agent-hub",
+      "order": 1,
+      "stage": { "en": "DEFINE", "zh": "定义" },
+      "visibility": "private",
+      "visibilityLabel": { "en": "Private · On your machine", "zh": "私有 · 仅留本机" },
+      "accent": "indigo",
+      "name": "Agent Hub",
+      "subtitle": { "en": "Private Configuration Center", "zh": "你的私人配置柜" },
+      "summary": {
+        "en": "A clean local directory (~/.config/agent-hub) initialized via `agent-sync init`. Holds your Skills allowlist, shared MCP definitions with ${ENV_VAR} placeholders, and global rules — credentials stay in each product.",
+        "zh": "通过 `agent-sync init` 在本机生成的干净私有目录（~/.config/agent-hub），集中保存 Skill 白名单、使用 ${ENV_VAR} 占位符的 MCP 定义与全局规则；凭据与密钥始终留在各产品原处。"
+      },
+      "highlights": {
+        "en": [
+          "Empty & opt-in by default after init",
+          "Zero plaintext tokens or machine-only leaks",
+          "Versioned in your own private Git repo"
+        ],
+        "zh": [
+          "初始化后默认空白，不暗自启用任何能力",
+          "不含明文密钥或机器隐私路径",
+          "放在你自己的私有 Git 仓库里管理"
+        ]
+      },
+      "license": "Starter template: AGPL-3.0-only",
+      "primaryUrl": "https://github.com/LittlePeter52012/agent-sync/tree/main/templates/hub",
+      "primaryLabel": { "en": "View starter template", "zh": "查看空白起步模板" },
+      "secondaryUrl": "https://github.com/LittlePeter52012/agent-sync#60-second-quick-start",
+      "secondaryLabel": { "en": "Init guide", "zh": "初始化指南" }
+    },
+    {
+      "id": "agent-sync",
+      "order": 2,
+      "stage": { "en": "SYNC", "zh": "同步" },
+      "visibility": "public",
+      "visibilityLabel": { "en": "Open Source · AGPL-3.0", "zh": "开源 · AGPL-3.0" },
+      "accent": "blue",
+      "name": "agent-sync",
+      "subtitle": { "en": "Cross-Agent Config Control Plane", "zh": "跨端配置同步引擎" },
+      "summary": {
+        "en": "Zero-dependency Bash + Python 3.10+ stdlib CLI that distributes Skills, shared MCP servers, and managed instruction blocks from your private Hub across 8+ coding agents while respecting native plugins.",
+        "zh": "零第三方依赖（Bash + Python 3.10+ 标准库），将私有 Hub 中的 Skills、MCP 服务与受管规则安全翻译并分发至 8+ 款 AI 编程工具，保留原厂插件与本地凭据。"
+      },
+      "highlights": {
+        "en": [
+          "Dry-run previews & fail-closed verification",
+          "One owner per capability — no plugin collisions",
+          "Works across Claude Code, Codex, Cursor, Antigravity & more"
+        ],
+        "zh": [
+          "先预览再写入，异常即止（fail-closed）",
+          "每项能力唯一归属，不与原生插件撞车",
+          "覆盖 Claude Code、Codex、Cursor、Antigravity 等 8+ 端"
+        ]
+      },
+      "license": "AGPL-3.0-only",
+      "repo": "LittlePeter52012/agent-sync",
+      "primaryUrl": "https://github.com/LittlePeter52012/agent-sync",
+      "primaryLabel": { "en": "GitHub Repo", "zh": "打开仓库" },
+      "secondaryUrl": "https://github.com/LittlePeter52012/agent-sync/releases/latest",
+      "secondaryLabel": { "en": "Latest Release", "zh": "最新版本" }
+    },
+    {
+      "id": "agent-watchdog",
+      "order": 3,
+      "stage": { "en": "WATCH", "zh": "守护" },
+      "visibility": "public",
+      "visibilityLabel": { "en": "Open Source · AGPL-3.0", "zh": "开源 · AGPL-3.0" },
+      "accent": "teal",
+      "name": "agent-watchdog",
+      "subtitle": { "en": "Cross-Agent Supervisor (监军)", "zh": "跨 Agent 任务监军" },
+      "summary": {
+        "en": "Python 3.9+ stdlib CLI, Claude Code plugin, and portable Skill. Pairs scoped leases and turn-completion hooks with a 2-minute local read-only probe to catch disconnects, missed hooks, and stalls — queueing politely when busy or a draft is detected.",
+        "zh": "纯 Python 3.9+ 标准库 CLI、Claude 插件与可迁移 Skill。用范围租约 + 轮次结束钩子 + 每 2 分钟本地只读巡检捕获完结、掉线与停滞；检测到忙碌或草稿时先排队，空闲后再提醒。"
+      },
+      "highlights": {
+        "en": [
+          "Hook-first wakeup + local read-only liveness fallback",
+          "Supports cmux tabs, workspaces & external IDE sessions",
+          "Portable SKILL.md & presets work standalone without cmux"
+        ],
+        "zh": [
+          "钩子优先 + 本地只读探活兜底（不向目标敲字）",
+          "支持 cmux 标签/工作区及 IDE 外部 Claude/Antigravity 会话",
+          "脱离 cmux 也能直接使用可迁移 SKILL.md 与规则预设"
+        ]
+      },
+      "license": "AGPL-3.0-only",
+      "repo": "LittlePeter52012/agent-watchdog",
+      "primaryUrl": "https://github.com/LittlePeter52012/agent-watchdog",
+      "primaryLabel": { "en": "GitHub Repo", "zh": "打开仓库" },
+      "secondaryUrl": "https://github.com/LittlePeter52012/agent-watchdog/releases/latest",
+      "secondaryLabel": { "en": "v0.2.1 Release", "zh": "v0.2.1 版本" }
+    },
+    {
+      "id": "skill-router",
+      "order": 4,
+      "stage": { "en": "DISCOVER", "zh": "发现" },
+      "visibility": "public",
+      "visibilityLabel": { "en": "Open Source · Optional · MIT", "zh": "开源 · 可选 · MIT" },
+      "accent": "amber",
+      "name": "skill-router",
+      "subtitle": { "en": "Sub-50ms Local Skill Router (skrt)", "zh": "本地技能高速路由器" },
+      "summary": {
+        "en": "Single Go binary that discovers, indexes, and routes 300+ local SKILL.md files in under 50ms. Reads synced skill directories directly without needing access to your private Hub.",
+        "zh": "单文件 Go 二进制，零 Python 依赖，直接索引同步后的本地 SKILL.md 目录，50ms 内从 300+ 技能中精准匹配，无需访问你的私有 Hub。"
+      },
+      "highlights": {
+        "en": [
+          "Local-first 7-strategy matching (~3ms local, optional embedding rerank)",
+          "Single Go binary — `go install` ready",
+          "Pairs seamlessly with agent-sync linked directories"
+        ],
+        "zh": [
+          "本地优先 7 策略匹配（本地约 3ms，可选向量重排）",
+          "单 Go 二进制，`go install` 一键安装",
+          "与 agent-sync 同步的技能目录无缝衔接"
+        ]
+      },
+      "license": "MIT",
+      "repo": "LittlePeter52012/skill-router",
+      "primaryUrl": "https://github.com/LittlePeter52012/skill-router",
+      "primaryLabel": { "en": "GitHub Repo", "zh": "打开仓库" },
+      "secondaryUrl": "https://github.com/LittlePeter52012/skill-router#quick-start",
+      "secondaryLabel": { "en": "Install Guide", "zh": "安装说明" }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sync",
+      "tab": { "en": "Sync Across Agents", "zh": "跨端统一配置" },
+      "title": {
+        "en": "Create your private Hub and sync existing agent configs safely",
+        "zh": "创建私有 Hub，并安全同步现有 Agent 配置"
+      },
+      "note": {
+        "en": "Starts with a clean, empty ~/.config/agent-hub. Preview with --dry-run before writing anything.",
+        "zh": "先生成空白的 ~/.config/agent-hub，所有导入先用 --dry-run 只读预览，确认后再写入。"
+      },
+      "commands": [
+        "git clone https://github.com/LittlePeter52012/agent-sync.git ~/.local/share/agent-sync",
+        "mkdir -p ~/.local/bin && ln -sf ~/.local/share/agent-sync/bin/agent-sync ~/.local/bin/agent-sync",
+        "agent-sync init",
+        "agent-sync sources",
+        "agent-sync status"
+      ]
+    },
+    {
+      "id": "watch",
+      "tab": { "en": "Supervise Long Tasks", "zh": "守护长任务（监军）" },
+      "title": {
+        "en": "Install turn-completion hooks and register a supervision lease",
+        "zh": "安装轮次结束钩子，登记一份监军租约"
+      },
+      "note": {
+        "en": "Auto-wakeup requires a cmux 2.0+ build with `cmux --json session current snapshot`. Outside compatible cmux hosts, use the bundled portable SKILL.md in manual re-invoke mode.",
+        "zh": "自动唤醒需支持 `cmux --json session current snapshot` 的 cmux 2.0+；脱离兼容环境时可直接复用仓库自带的 SKILL.md 与规则预设进行手工复唤。"
+      },
+      "commands": [
+        "git clone https://github.com/LittlePeter52012/agent-watchdog.git ~/.local/share/agent-watchdog",
+        "mkdir -p ~/.local/bin && ln -sf ~/.local/share/agent-watchdog/bin/agent-watchdog ~/.local/bin/agent-watchdog",
+        "agent-watchdog install --tools auto --dry-run",
+        "agent-watchdog install --tools auto && agent-watchdog doctor",
+        "agent-watchdog add --tab \"feature-worker\""
+      ]
+    },
+    {
+      "id": "route",
+      "tab": { "en": "Route Local Skills", "zh": "快速路由本地技能" },
+      "title": {
+        "en": "Install skrt and query hundreds of local SKILL.md files in milliseconds",
+        "zh": "安装 skrt，毫秒级检索数百个本地技能"
+      },
+      "note": {
+        "en": "Zero Hub access required — indexes standard local skill directories directly.",
+        "zh": "无需访问私有 Hub，直接索引本机标准技能目录。"
+      },
+      "commands": [
+        "go install github.com/LittlePeter52012/skill-router/cmd/skrt@latest",
+        "skrt index",
+        "skrt query \"review pull request and check security\""
+      ]
+    },
+    {
+      "id": "claude-plugins",
+      "tab": { "en": "Claude Code Plugins", "zh": "Claude Code 插件一键装" },
+      "title": {
+        "en": "Install directly inside Claude Code via GitHub Plugin Marketplaces",
+        "zh": "在 Claude Code 内通过插件市场直接安装"
+      },
+      "note": {
+        "en": "Run these slash commands inside Claude Code. Both plugins keep write actions gated behind explicit user approval.",
+        "zh": "在 Claude Code 对话框中直接输入即可；两款插件均遵循先只读检查、改前确认原则。"
+      },
+      "commands": [
+        "/plugin marketplace add LittlePeter52012/agent-sync",
+        "/plugin install agent-sync@agent-sync",
+        "/plugin marketplace add LittlePeter52012/agent-watchdog",
+        "/plugin install agent-watchdog@agent-watchdog"
+      ]
+    }
+  ]
+}

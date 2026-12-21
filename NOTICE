@@ -1,0 +1,14 @@
+Local-First Agent Toolkit Website
+Copyright 2026 LittlePeter52012 (https://github.com/LittlePeter52012)
+
+This website and its original visual assets, layout, and catalog schema are
+created and maintained by LittlePeter52012.
+
+When redistributing or adapting this site under the Apache License, Version 2.0,
+you must retain this NOTICE file and attribution to LittlePeter52012.
+
+Individual open-source tools linked from this catalog remain under their own
+respective licenses:
+- agent-sync: AGPL-3.0-only (https://github.com/LittlePeter52012/agent-sync)
+- agent-watchdog: AGPL-3.0-only (https://github.com/LittlePeter52012/agent-watchdog)
+- skill-router: MIT (https://github.com/LittlePeter52012/skill-router)

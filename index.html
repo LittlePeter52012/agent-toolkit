@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Local-First Agent Toolkit — agent-sync, agent-watchdog &amp; skill-router by LittlePeter52012</title>
+  <meta name="description" content="Configure once, work across AI coding agents, stay in control. Open-source local-first CLI suite by LittlePeter52012: private Agent Hub, agent-sync, agent-watchdog supervisor, and skill-router.">
+  <meta name="author" content="LittlePeter52012">
+  <link rel="canonical" href="https://littlepeter52012.github.io/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Open Graph & Social Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://littlepeter52012.github.io/">
+  <meta property="og:title" content="Local-First Agent Toolkit — One Quiet Desk for All Your AI Coding Assistants">
+  <meta property="og:description" content="Keep your private Agent Hub on your machine. Use open-source agent-sync, agent-watchdog, and skill-router across Claude Code, Codex, Antigravity, Cursor, Gemini CLI, and OpenCode.">
+  <meta property="og:image" content="https://littlepeter52012.github.io/assets/toolkit-series-en.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Local-First Agent Toolkit — by LittlePeter52012">
+  <meta name="twitter:description" content="Open-source, local-first CLI toolkit for syncing configs across coding agents and supervising long-running agent tasks.">
+  <meta name="twitter:image" content="https://littlepeter52012.github.io/assets/toolkit-series-en.png">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Structured Data for Search Engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Local-First Agent Toolkit",
+    "url": "https://littlepeter52012.github.io/",
+    "description": "Open-source local-first CLI suite for syncing AI coding agent configurations, supervising long-running tasks, and routing local skills.",
+    "author": {
+      "@type": "Person",
+      "name": "LittlePeter52012",
+      "url": "https://github.com/LittlePeter52012"
+    },
+    "mainEntity": {
+      "@type": "ItemList",
+      "itemListElement": [
+        {
+          "@type": "SoftwareApplication",
+          "position": 1,
+          "name": "agent-sync",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "macOS, Linux",
+          "license": "https://www.gnu.org/licenses/agpl-3.0.en.html",
+          "url": "https://github.com/LittlePeter52012/agent-sync",
+          "description": "Local-first CLI to sync Skills, MCP servers, and rules from one private Hub across 8+ AI coding agents."
+        },
+        {
+          "@type": "SoftwareApplication",
+          "position": 2,
+          "name": "agent-watchdog",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "macOS, Linux",
+          "license": "https://www.gnu.org/licenses/agpl-3.0.en.html",
+          "url": "https://github.com/LittlePeter52012/agent-watchdog",
+          "description": "Lease-based cross-agent supervision with turn-completion hooks, local read-only disconnect/stall probes, and draft-aware queueing."
+        },
+        {
+          "@type": "SoftwareApplication",
+          "position": 3,
+          "name": "skill-router",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "macOS, Linux, Windows",
+          "license": "https://opensource.org/licenses/MIT",
+          "url": "https://github.com/LittlePeter52012/skill-router",
+          "description": "Single-binary local skill router that discovers and routes 300+ SKILL.md files in under 50ms."
+        }
+      ]
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="backdrop-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img src="favicon.svg" alt="" width="28" height="28">
+        <span>Local-First Agent Toolkit</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#toolkit" data-i18n="navToolkit">Toolkit</a>
+        <a href="#watchdog" data-i18n="navWatchdog">How Watchdog Works</a>
+        <a href="#quickstart" data-i18n="navStart">Quick Start</a>
+        <a href="#trust" data-i18n="navTrust">Privacy &amp; License</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+        <a class="btn btn-secondary btn-sm" href="https://github.com/LittlePeter52012" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-copy">
+          <div class="kicker"><span class="kicker-dot" aria-hidden="true"></span><span data-i18n="kicker">Local-First Agent Toolkit · Open Source</span></div>
+          <h1 data-i18n="heroTitle">One quiet desk for all your AI coding assistants.</h1>
+          <p class="hero-lead" data-i18n="heroLead">A modular, zero-bloat suite of local-first tools for Claude Code, Codex, Antigravity, Cursor, Gemini CLI, and OpenCode. Your private configuration stays on your machine; open-source tools share it, supervise long tasks, and find the right skill.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#quickstart" data-i18n="ctaStart">60-second Quick Start</a>
+            <a class="btn btn-secondary" href="https://github.com/LittlePeter52012" target="_blank" rel="noopener" data-i18n="ctaGithub">Browse on GitHub</a>
+          </div>
+          <div class="hero-meta">
+            <span>● <span data-i18n="meta1">Zero third-party deps</span></span>
+            <span>● <span data-i18n="meta2">Private Hub stays on your machine</span></span>
+            <span>● <span data-i18n="meta3">Works standalone or together</span></span>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <img
+            id="hero-series-img"
+            src="assets/toolkit-series-en.png"
+            alt="Local-First Agent Toolkit overview: private Agent Hub, agent-sync, agent-watchdog, and optional skill-router"
+            width="1600"
+            height="760"
+            fetchpriority="high"
+          >
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="toolkit">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow" data-i18n="toolkitEyebrow">Modular Architecture</p>
+          <h2 data-i18n="toolkitTitle">Every piece works on its own — and clicks together cleanly</h2>
+          <p data-i18n="toolkitSub">Start with whichever friction hurts most today. Keep your private configuration on your own machine while open-source tools handle syncing, supervision, and skill discovery.</p>
+        </div>
+
+        <!-- Static crawler-visible fallback; hydrated & kept in sync by data/toolkit.json -->
+        <div class="pillar-grid" id="pillar-grid">
+          <article class="pillar-card" data-accent="indigo">
+            <div>
+              <div class="pillar-top"><span class="stage-pill">DEFINE</span><span class="vis-pill">Private · On your machine</span></div>
+              <h3>Agent Hub</h3>
+              <p class="pillar-sub">Private Configuration Center</p>
+              <p class="pillar-summary">A clean local directory (~/.config/agent-hub) initialized via `agent-sync init` for your Skills allowlist, shared MCP definitions, and global rules.</p>
+            </div>
+            <div class="pillar-actions">
+              <a class="btn btn-primary btn-sm" href="https://github.com/LittlePeter52012/agent-sync/tree/main/templates/hub" target="_blank" rel="noopener">View starter template</a>
+            </div>
+          </article>
+          <article class="pillar-card" data-accent="blue">
+            <div>
+              <div class="pillar-top"><span class="stage-pill">SYNC</span><span class="vis-pill">Open Source · AGPL-3.0</span></div>
+              <h3>agent-sync</h3>
+              <p class="pillar-sub">Cross-Agent Config Control Plane</p>
+              <p class="pillar-summary">Zero-dependency CLI that distributes Skills, shared MCP servers, and managed rules across 8+ coding agents while respecting native plugins.</p>
+            </div>
+            <div class="pillar-actions">
+              <a class="btn btn-primary btn-sm" href="https://github.com/LittlePeter52012/agent-sync" target="_blank" rel="noopener">GitHub Repo</a>
+            </div>
+          </article>
+          <article class="pillar-card" data-accent="teal">
+            <div>
+              <div class="pillar-top"><span class="stage-pill">WATCH</span><span class="vis-pill">Open Source · AGPL-3.0</span></div>
+              <h3>agent-watchdog</h3>
+              <p class="pillar-sub">Cross-Agent Supervisor (监军)</p>
+              <p class="pillar-summary">Lease-based turn-completion hooks + local read-only liveness probe catching disconnects, missed hooks, and stalls — queueing politely when busy or a draft is detected.</p>
+            </div>
+            <div class="pillar-actions">
+              <a class="btn btn-primary btn-sm" href="https://github.com/LittlePeter52012/agent-watchdog" target="_blank" rel="noopener">GitHub Repo</a>
+            </div>
+          </article>
+          <article class="pillar-card" data-accent="amber">
+            <div>
+              <div class="pillar-top"><span class="stage-pill">DISCOVER</span><span class="vis-pill">Open Source · Optional · MIT</span></div>
+              <h3>skill-router</h3>
+              <p class="pillar-sub">Sub-50ms Local Skill Router (skrt)</p>
+              <p class="pillar-summary">Single Go binary indexing synced local SKILL.md directories to route 300+ skills in under 50ms.</p>
+            </div>
+            <div class="pillar-actions">
+              <a class="btn btn-primary btn-sm" href="https://github.com/LittlePeter52012/skill-router" target="_blank" rel="noopener">GitHub Repo</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="watchdog">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow" data-i18n="watchdogEyebrow">In Practice</p>
+          <h2 data-i18n="watchdogTitle">Alert when you're free. Wait quietly when you're typing.</h2>
+          <p data-i18n="watchdogSub">agent-watchdog pairs native turn-completion hooks with a calm local read-only probe so disconnects and stalls never go unnoticed — and queues notifications politely whenever a draft is detected.</p>
+        </div>
+        <figure class="spotlight-frame">
+          <img
+            id="watchdog-story-img"
+            src="assets/agent-watchdog-story-en.png"
+            alt="How agent-watchdog works: wakes your reviewer when idle and queues politely when a draft is detected"
+            width="1600"
+            height="760"
+            loading="lazy"
+          >
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="quickstart">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow" data-i18n="startEyebrow">Quick Start</p>
+          <h2 data-i18n="startTitle">Pick the workflow you need first</h2>
+          <p data-i18n="startSub">Real, copy-ready commands. Every write operation supports a dry-run preview first.</p>
+        </div>
+
+        <div class="quickstart-shell">
+          <div class="tablist" id="quickstart-tablist" role="tablist" aria-label="Quick start scenarios">
+            <button type="button" role="tab" id="tab-sync" data-scenario="sync" aria-selected="true" tabindex="0">Sync Across Agents</button>
+            <button type="button" role="tab" id="tab-watch" data-scenario="watch" aria-selected="false" tabindex="-1">Supervise Long Tasks</button>
+            <button type="button" role="tab" id="tab-route" data-scenario="route" aria-selected="false" tabindex="-1">Route Local Skills</button>
+            <button type="button" role="tab" id="tab-claude-plugins" data-scenario="claude-plugins" aria-selected="false" tabindex="-1">Claude Code Plugins</button>
+          </div>
+          <div class="panels-stack" id="quickstart-panels">
+            <div role="tabpanel" id="panel-sync" aria-labelledby="tab-sync">
+              <div class="panel-inner">
+                <h3>Create your private Hub and sync existing agent configs safely</h3>
+                <p class="panel-note">Starts with a clean, empty ~/.config/agent-hub. Preview with --dry-run before writing anything.</p>
+                <div class="code-card">
+                  <div class="code-bar"><span>shell</span></div>
+                  <pre><code>git clone https://github.com/LittlePeter52012/agent-sync.git ~/.local/share/agent-sync
+mkdir -p ~/.local/bin &amp;&amp; ln -sf ~/.local/share/agent-sync/bin/agent-sync ~/.local/bin/agent-sync
+agent-sync init
+agent-sync sources
+agent-sync status</code></pre>
+                </div>
+              </div>
+            </div>
+            <div role="tabpanel" id="panel-watch" aria-labelledby="tab-watch" hidden="until-found"></div>
+            <div role="tabpanel" id="panel-route" aria-labelledby="tab-route" hidden="until-found"></div>
+            <div role="tabpanel" id="panel-claude-plugins" aria-labelledby="tab-claude-plugins" hidden="until-found"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="trust">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow" data-i18n="trustEyebrow">Privacy &amp; Open-Source Attribution</p>
+          <h2 data-i18n="trustTitle">Built in the open, respectful of your boundaries</h2>
+        </div>
+
+        <div class="two-col">
+          <div class="info-box">
+            <h3 data-i18n="privacyTitle">Your configuration always stays yours</h3>
+            <p data-i18n="privacyP1">Public repositories contain only generic tools and clean starter templates. Running `agent-sync init` creates an empty private Hub (~/.config/agent-hub) on your own machine without enabling any third-party MCP or rule automatically.</p>
+            <p data-i18n="privacyP2">Credentials remain inside each product's own authentication store. Local CLIs and MCP definitions keep execution location and external API destinations transparent.</p>
+          </div>
+          <div class="info-box">
+            <h3 data-i18n="licenseTitle">Clear authorship &amp; open-source licensing</h3>
+            <p data-i18n="licenseP1">Created and maintained by LittlePeter52012. Core synchronization and supervision tools use AGPL-3.0-only to ensure open attribution and prevent closed-source appropriation; this site uses Apache-2.0 with mandatory NOTICE attribution.</p>
+            <table class="license-table">
+              <thead>
+                <tr>
+                  <th data-i18n="thProject">Component</th>
+                  <th data-i18n="thLicense">License</th>
+                  <th data-i18n="thScope">Attribution &amp; Rights</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><a href="https://github.com/LittlePeter52012/agent-sync" target="_blank" rel="noopener">agent-sync</a></td>
+                  <td><code>AGPL-3.0-only</code></td>
+                  <td data-i18n="licSync">Strong copyleft + copyright notice</td>
+                </tr>
+                <tr>
+                  <td><a href="https://github.com/LittlePeter52012/agent-watchdog" target="_blank" rel="noopener">agent-watchdog</a></td>
+                  <td><code>AGPL-3.0-only</code></td>
+                  <td data-i18n="licWatch">Strong copyleft + copyright notice</td>
+                </tr>
+                <tr>
+                  <td><a href="https://github.com/LittlePeter52012/skill-router" target="_blank" rel="noopener">skill-router</a></td>
+                  <td><code>MIT</code></td>
+                  <td data-i18n="licRouter">Permissive + copyright notice</td>
+                </tr>
+                <tr>
+                  <td><a href="https://github.com/LittlePeter52012/LittlePeter52012.github.io" target="_blank" rel="noopener">Toolkit Website</a></td>
+                  <td><code>Apache-2.0</code></td>
+                  <td data-i18n="licSite">Permissive + mandatory NOTICE file</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div data-i18n="footerAuthor">Built &amp; maintained by LittlePeter52012 · Local-First Agent Toolkit</div>
+      <div class="footer-links">
+        <a href="https://github.com/LittlePeter52012/agent-sync" target="_blank" rel="noopener">agent-sync</a>
+        <a href="https://github.com/LittlePeter52012/agent-watchdog" target="_blank" rel="noopener">agent-watchdog</a>
+        <a href="https://github.com/LittlePeter52012/skill-router" target="_blank" rel="noopener">skill-router</a>
+        <a href="https://github.com/LittlePeter52012/LittlePeter52012.github.io/blob/main/NOTICE" target="_blank" rel="noopener">NOTICE</a>
+        <a href="https://github.com/LittlePeter52012/LittlePeter52012.github.io/blob/main/LICENSE" target="_blank" rel="noopener">Apache-2.0</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Offline file:// fallback mirror of data/toolkit.json -->
+  <script id="toolkit-bootstrap" type="application/json">
+  {
+    "schema_version": 1,
+    "pillars": [
+      {
+        "id": "agent-hub",
+        "order": 1,
+        "stage": { "en": "DEFINE", "zh": "定义" },
+        "visibility": "private",
+        "visibilityLabel": { "en": "Private · On your machine", "zh": "私有 · 仅留本机" },
+        "accent": "indigo",
+        "name": "Agent Hub",
+        "subtitle": { "en": "Private Configuration Center", "zh": "你的私人配置柜" },
+        "summary": {
+          "en": "A clean local directory (~/.config/agent-hub) initialized via `agent-sync init`. Holds your Skills allowlist, shared MCP definitions with ${ENV_VAR} placeholders, and global rules — credentials stay in each product.",
+          "zh": "通过 `agent-sync init` 在本机生成的干净私有目录（~/.config/agent-hub），集中保存 Skill 白名单、使用 ${ENV_VAR} 占位符的 MCP 定义与全局规则；凭据与密钥始终留在各产品原处。"
+        },
+        "highlights": {
+          "en": ["Empty & opt-in by default after init", "Zero plaintext tokens or machine-only leaks", "Versioned in your own private Git repo"],
+          "zh": ["初始化后默认空白，不暗自启用任何能力", "不含明文密钥或机器隐私路径", "放在你自己的私有 Git 仓库里管理"]
+        },
+        "primaryUrl": "https://github.com/LittlePeter52012/agent-sync/tree/main/templates/hub",
+        "primaryLabel": { "en": "View starter template", "zh": "查看空白起步模板" },
+        "secondaryUrl": "https://github.com/LittlePeter52012/agent-sync#60-second-quick-start",
+        "secondaryLabel": { "en": "Init guide", "zh": "初始化指南" }
+      },
+      {
+        "id": "agent-sync",
+        "order": 2,
+        "stage": { "en": "SYNC", "zh": "同步" },
+        "visibility": "public",
+        "visibilityLabel": { "en": "Open Source · AGPL-3.0", "zh": "开源 · AGPL-3.0" },
+        "accent": "blue",
+        "name": "agent-sync",
+        "subtitle": { "en": "Cross-Agent Config Control Plane", "zh": "跨端配置同步引擎" },
+        "summary": {
+          "en": "Zero-dependency Bash + Python 3.10+ stdlib CLI that distributes Skills, shared MCP servers, and managed instruction blocks from your private Hub across 8+ coding agents while respecting native plugins.",
+          "zh": "零第三方依赖（Bash + Python 3.10+ 标准库），将私有 Hub 中的 Skills、MCP 服务与受管规则安全翻译并分发至 8+ 款 AI 编程工具，保留原厂插件与本地凭据。"
+        },
+        "highlights": {
+          "en": ["Dry-run previews & fail-closed verification", "One owner per capability — no plugin collisions", "Works across Claude Code, Codex, Cursor, Antigravity & more"],
+          "zh": ["先预览再写入，异常即止（fail-closed）", "每项能力唯一归属，不与原生插件撞车", "覆盖 Claude Code、Codex、Cursor、Antigravity 等 8+ 端"]
+        },
+        "primaryUrl": "https://github.com/LittlePeter52012/agent-sync",
+        "primaryLabel": { "en": "GitHub Repo", "zh": "打开仓库" },
+        "secondaryUrl": "https://github.com/LittlePeter52012/agent-sync/releases/latest",
+        "secondaryLabel": { "en": "Latest Release", "zh": "最新版本" }
+      },
+      {
+        "id": "agent-watchdog",
+        "order": 3,
+        "stage": { "en": "WATCH", "zh": "守护" },
+        "visibility": "public",
+        "visibilityLabel": { "en": "Open Source · AGPL-3.0", "zh": "开源 · AGPL-3.0" },
+        "accent": "teal",
+        "name": "agent-watchdog",
+        "subtitle": { "en": "Cross-Agent Supervisor (监军)", "zh": "跨 Agent 任务监军" },
+        "summary": {
+          "en": "Python 3.9+ stdlib CLI, Claude Code plugin, and portable Skill. Pairs scoped leases and turn-completion hooks with a 2-minute local read-only probe to catch disconnects, missed hooks, and stalls — queueing politely when busy or a draft is detected.",
+          "zh": "纯 Python 3.9+ 标准库 CLI、Claude 插件与可迁移 Skill。用范围租约 + 轮次结束钩子 + 每 2 分钟本地只读巡检捕获完结、掉线与停滞；检测到忙碌或草稿时先排队，空闲后再提醒。"
+        },
+        "highlights": {
+          "en": ["Hook-first wakeup + local read-only liveness fallback", "Supports cmux tabs, workspaces & external IDE sessions", "Portable SKILL.md & presets work standalone without cmux"],
+          "zh": ["钩子优先 + 本地只读探活兜底（不向目标敲字）", "支持 cmux 标签/工作区及 IDE 外部 Claude/Antigravity 会话", "脱离 cmux 也能直接使用可迁移 SKILL.md 与规则预设"]
+        },
+        "primaryUrl": "https://github.com/LittlePeter52012/agent-watchdog",
+        "primaryLabel": { "en": "GitHub Repo", "zh": "打开仓库" },
+        "secondaryUrl": "https://github.com/LittlePeter52012/agent-watchdog/releases/latest",
+        "secondaryLabel": { "en": "v0.2.1 Release", "zh": "v0.2.1 版本" }
+      },
+      {
+        "id": "skill-router",
+        "order": 4,
+        "stage": { "en": "DISCOVER", "zh": "发现" },
+        "visibility": "public",
+        "visibilityLabel": { "en": "Open Source · Optional · MIT", "zh": "开源 · 可选 · MIT" },
+        "accent": "amber",
+        "name": "skill-router",
+        "subtitle": { "en": "Sub-50ms Local Skill Router (skrt)", "zh": "本地技能高速路由器" },
+        "summary": {
+          "en": "Single Go binary that discovers, indexes, and routes 300+ local SKILL.md files in under 50ms. Reads synced skill directories directly without needing access to your private Hub.",
+          "zh": "单文件 Go 二进制，零 Python 依赖，直接索引同步后的本地 SKILL.md 目录，50ms 内从 300+ 技能中精准匹配，无需访问你的私有 Hub。"
+        },
+        "highlights": {
+          "en": ["Local-first 7-strategy matching (~3ms local, optional embedding rerank)", "Single Go binary — `go install` ready", "Pairs seamlessly with agent-sync linked directories"],
+          "zh": ["本地优先 7 策略匹配（本地约 3ms，可选向量重排）", "单 Go 二进制，`go install` 一键安装", "与 agent-sync 同步的技能目录无缝衔接"]
+        },
+        "primaryUrl": "https://github.com/LittlePeter52012/skill-router",
+        "primaryLabel": { "en": "GitHub Repo", "zh": "打开仓库" },
+        "secondaryUrl": "https://github.com/LittlePeter52012/skill-router#quick-start",
+        "secondaryLabel": { "en": "Install Guide", "zh": "安装说明" }
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "sync",
+        "tab": { "en": "Sync Across Agents", "zh": "跨端统一配置" },
+        "title": { "en": "Create your private Hub and sync existing agent configs safely", "zh": "创建私有 Hub，并安全同步现有 Agent 配置" },
+        "note": { "en": "Starts with a clean, empty ~/.config/agent-hub. Preview with --dry-run before writing anything.", "zh": "先生成空白的 ~/.config/agent-hub，所有导入先用 --dry-run 只读预览，确认后再写入。" },
+        "commands": [
+          "git clone https://github.com/LittlePeter52012/agent-sync.git ~/.local/share/agent-sync",
+          "mkdir -p ~/.local/bin && ln -sf ~/.local/share/agent-sync/bin/agent-sync ~/.local/bin/agent-sync",
+          "agent-sync init",
+          "agent-sync sources",
+          "agent-sync status"
+        ]
+      },
+      {
+        "id": "watch",
+        "tab": { "en": "Supervise Long Tasks", "zh": "守护长任务（监军）" },
+        "title": { "en": "Install turn-completion hooks and register a supervision lease", "zh": "安装轮次结束钩子，登记一份监军租约" },
+        "note": { "en": "Auto-wakeup requires a cmux 2.0+ build with `cmux --json session current snapshot`. Outside compatible cmux hosts, use the bundled portable SKILL.md in manual re-invoke mode.", "zh": "自动唤醒需支持 `cmux --json session current snapshot` 的 cmux 2.0+；脱离兼容环境时可直接复用仓库自带的 SKILL.md 与规则预设进行手工复唤。" },
+        "commands": [
+          "git clone https://github.com/LittlePeter52012/agent-watchdog.git ~/.local/share/agent-watchdog",
+          "mkdir -p ~/.local/bin && ln -sf ~/.local/share/agent-watchdog/bin/agent-watchdog ~/.local/bin/agent-watchdog",
+          "agent-watchdog install --tools auto --dry-run",
+          "agent-watchdog install --tools auto && agent-watchdog doctor",
+          "agent-watchdog add --tab \"feature-worker\""
+        ]
+      },
+      {
+        "id": "route",
+        "tab": { "en": "Route Local Skills", "zh": "快速路由本地技能" },
+        "title": { "en": "Install skrt and query hundreds of local SKILL.md files in milliseconds", "zh": "安装 skrt，毫秒级检索数百个本地技能" },
+        "note": { "en": "Zero Hub access required — indexes standard local skill directories directly.", "zh": "无需访问私有 Hub，直接索引本机标准技能目录。" },
+        "commands": [
+          "go install github.com/LittlePeter52012/skill-router/cmd/skrt@latest",
+          "skrt index",
+          "skrt query \"review pull request and check security\""
+        ]
+      },
+      {
+        "id": "claude-plugins",
+        "tab": { "en": "Claude Code Plugins", "zh": "Claude Code 插件一键装" },
+        "title": { "en": "Install directly inside Claude Code via GitHub Plugin Marketplaces", "zh": "在 Claude Code 内通过插件市场直接安装" },
+        "note": { "en": "Run these slash commands inside Claude Code. Both plugins keep write actions gated behind explicit user approval.", "zh": "在 Claude Code 对话框中直接输入即可；两款插件均遵循先只读检查、改前确认原则。" },
+        "commands": [
+          "/plugin marketplace add LittlePeter52012/agent-sync",
+          "/plugin install agent-sync@agent-sync",
+          "/plugin marketplace add LittlePeter52012/agent-watchdog",
+          "/plugin install agent-watchdog@agent-watchdog"
+        ]
+      }
+    ]
+  }
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
