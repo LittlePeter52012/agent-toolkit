@@ -1,8 +1,12 @@
+<p align="center">
+  <sub><strong><a href="https://littlepeter52012.github.io/agent-toolkit/">Local-First Agent Toolkit</a></strong> · <a href="https://github.com/LittlePeter52012/agent-sync/tree/main/templates/hub">Agent Hub (template)</a> · <a href="https://github.com/LittlePeter52012/agent-sync">agent-sync</a> · <a href="https://github.com/LittlePeter52012/agent-watchdog">agent-watchdog</a> · <a href="https://github.com/LittlePeter52012/skill-router">skill-router</a></sub>
+</p>
+
 # Local-First Agent Toolkit — Official Website
 
 Live site: **https://littlepeter52012.github.io/agent-toolkit/**
 
-This repository hosts the static showcase, design system, and documentation hub for the **Local-First Agent Toolkit** — a modular, local-first suite of tools for developers running multiple AI coding agents side by side (`Agent Hub`, `agent-sync`, `agent-watchdog`, and `skill-router`).
+This repository hosts the static showcase, design system, and documentation hub for the **Local-First Agent Toolkit** — a modular, local-first suite of tools for developers running multiple AI coding agents side by side ([Agent Hub template](https://github.com/LittlePeter52012/agent-sync/tree/main/templates/hub), [agent-sync](https://github.com/LittlePeter52012/agent-sync), [agent-watchdog](https://github.com/LittlePeter52012/agent-watchdog), and [skill-router](https://github.com/LittlePeter52012/skill-router)).
 
 > **简体中文说明：** 本仓库承载 **Local-First Agent Toolkit（本地优先 AI 编程工具箱）** 的独立公开官网与统一 UI 设计规范（[`DESIGN.md`](DESIGN.md)），采用零依赖静态页面 + 数据驱动目录架构（[`data/toolkit.json`](data/toolkit.json)），所有工具均可独立使用，也能无缝组合。
 
