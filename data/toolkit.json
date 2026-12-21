@@ -75,7 +75,7 @@
       "license": "AGPL-3.0-only",
       "repo": "LittlePeter52012/agent-sync",
       "primaryUrl": "https://github.com/LittlePeter52012/agent-sync",
-      "primaryLabel": { "en": "GitHub Repo", "zh": "打开仓库" },
+      "primaryLabel": { "en": "★ Star on GitHub", "zh": "★ GitHub 仓库" },
       "secondaryUrl": "https://github.com/LittlePeter52012/agent-sync/releases/latest",
       "secondaryLabel": { "en": "Latest Release", "zh": "最新版本" }
     },
@@ -107,7 +107,7 @@
       "license": "AGPL-3.0-only",
       "repo": "LittlePeter52012/agent-watchdog",
       "primaryUrl": "https://github.com/LittlePeter52012/agent-watchdog",
-      "primaryLabel": { "en": "GitHub Repo", "zh": "打开仓库" },
+      "primaryLabel": { "en": "★ Star on GitHub", "zh": "★ GitHub 仓库" },
       "secondaryUrl": "https://github.com/LittlePeter52012/agent-watchdog/releases/latest",
       "secondaryLabel": { "en": "v0.2.1 Release", "zh": "v0.2.1 版本" }
     },
@@ -139,7 +139,7 @@
       "license": "MIT",
       "repo": "LittlePeter52012/skill-router",
       "primaryUrl": "https://github.com/LittlePeter52012/skill-router",
-      "primaryLabel": { "en": "GitHub Repo", "zh": "打开仓库" },
+      "primaryLabel": { "en": "★ Star on GitHub", "zh": "★ GitHub 仓库" },
       "secondaryUrl": "https://github.com/LittlePeter52012/skill-router#-quick-start",
       "secondaryLabel": { "en": "Install Guide", "zh": "安装说明" }
     }

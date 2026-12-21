@@ -95,7 +95,10 @@
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
           <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
         </div>
-        <a class="btn btn-secondary btn-sm" href="https://github.com/LittlePeter52012" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-secondary btn-sm" href="https://github.com/LittlePeter52012/agent-toolkit" target="_blank" rel="noopener" aria-label="Local-First Agent Toolkit on GitHub">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span>GitHub</span>
+        </a>
       </div>
     </div>
   </header>
@@ -109,7 +112,7 @@
           <p class="hero-lead" data-i18n="heroLead">A modular, zero-bloat suite of local-first tools for Claude Code, Codex, Antigravity, Cursor, Gemini CLI, and OpenCode. Your private configuration stays on your machine; open-source tools share it, supervise long tasks, and find the right skill.</p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="#quickstart" data-i18n="ctaStart">60-second Quick Start</a>
-            <a class="btn btn-secondary" href="https://github.com/LittlePeter52012" target="_blank" rel="noopener" data-i18n="ctaGithub">Browse on GitHub</a>
+            <a class="btn btn-secondary" href="#toolkit" data-i18n="ctaGithub">Explore the Repos</a>
           </div>
           <div class="hero-meta">
             <span>● <span data-i18n="meta1">Zero third-party deps</span></span>
@@ -270,10 +273,11 @@ agent-sync status</code></pre>
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-meta">
-        <div data-i18n="footerAuthor">Built by LittlePeter52012 · Local-First Agent Toolkit</div>
+        <div><span data-i18n="footerPrefix">Built by</span> <a href="https://github.com/LittlePeter52012" target="_blank" rel="noopener">LittlePeter52012</a> · Local-First Agent Toolkit</div>
         <div class="footer-license" data-i18n="footerLicense">Open source: agent-sync &amp; agent-watchdog (AGPL-3.0-only) · skill-router (MIT) · site (Apache-2.0, NOTICE)</div>
       </div>
       <div class="footer-links">
+        <a href="https://github.com/LittlePeter52012/agent-toolkit" target="_blank" rel="noopener">agent-toolkit</a>
         <a href="https://github.com/LittlePeter52012/agent-sync" target="_blank" rel="noopener">agent-sync</a>
         <a href="https://github.com/LittlePeter52012/agent-watchdog" target="_blank" rel="noopener">agent-watchdog</a>
         <a href="https://github.com/LittlePeter52012/skill-router" target="_blank" rel="noopener">skill-router</a>
@@ -328,7 +332,7 @@ agent-sync status</code></pre>
           "zh": ["先预览再写入，异常即止（fail-closed）", "每项能力唯一归属，不与原生插件撞车", "覆盖 Claude Code、Codex、Cursor、Antigravity 等 8+ 端"]
         },
         "primaryUrl": "https://github.com/LittlePeter52012/agent-sync",
-        "primaryLabel": { "en": "GitHub Repo", "zh": "打开仓库" },
+        "primaryLabel": { "en": "★ Star on GitHub", "zh": "★ GitHub 仓库" },
         "secondaryUrl": "https://github.com/LittlePeter52012/agent-sync/releases/latest",
         "secondaryLabel": { "en": "Latest Release", "zh": "最新版本" }
       },
@@ -350,7 +354,7 @@ agent-sync status</code></pre>
           "zh": ["钩子优先 + 本地只读探活兜底（不向目标敲字）", "支持 cmux 标签/工作区及 IDE 外部 Claude/Antigravity 会话", "脱离 cmux 也能直接使用可迁移 SKILL.md 与规则预设"]
         },
         "primaryUrl": "https://github.com/LittlePeter52012/agent-watchdog",
-        "primaryLabel": { "en": "GitHub Repo", "zh": "打开仓库" },
+        "primaryLabel": { "en": "★ Star on GitHub", "zh": "★ GitHub 仓库" },
         "secondaryUrl": "https://github.com/LittlePeter52012/agent-watchdog/releases/latest",
         "secondaryLabel": { "en": "v0.2.1 Release", "zh": "v0.2.1 版本" }
       },
@@ -372,7 +376,7 @@ agent-sync status</code></pre>
           "zh": ["本地优先 7 策略匹配（本地约 3ms，可选向量重排）", "单 Go 二进制，`go install` 一键安装", "与 agent-sync 同步的技能目录无缝衔接"]
         },
         "primaryUrl": "https://github.com/LittlePeter52012/skill-router",
-        "primaryLabel": { "en": "GitHub Repo", "zh": "打开仓库" },
+        "primaryLabel": { "en": "★ Star on GitHub", "zh": "★ GitHub 仓库" },
         "secondaryUrl": "https://github.com/LittlePeter52012/skill-router#-quick-start",
         "secondaryLabel": { "en": "Install Guide", "zh": "安装说明" }
       }
