@@ -367,6 +367,19 @@ a:hover {
   padding: clamp(44px, 6vw, 72px) 0;
 }
 
+.section[id] {
+  scroll-margin-top: 64px;
+}
+
+.section-compact[id],
+.pillar-card[id] {
+  scroll-margin-top: 96px;
+}
+
+.hero[id] {
+  scroll-margin-top: 88px;
+}
+
 .section-head {
   max-width: 680px;
   margin-bottom: 28px;
