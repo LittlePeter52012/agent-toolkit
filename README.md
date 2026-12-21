@@ -11,7 +11,7 @@ The site uses pure static HTML, modern CSS (`color-scheme: light dark`, responsi
 All toolkit components and quick-start workflows are driven declaratively by [`data/toolkit.json`](data/toolkit.json):
 
 - **Add a new tool or module**: append an entry to `pillars[]` (and optionally `scenarios[]`) in `data/toolkit.json`. The responsive card grid, stage badge, highlights, license summary, and bilingual EN/ZH views adapt automatically without layout rewrites.
-- **Attach a custom domain later**: add a `CNAME` file containing your domain at the repository root and configure DNS `CNAME` / `A` records pointing to GitHub Pages.
+- **Attach a custom domain later**: configure it in repository **Settings → Pages → Custom domain** (which manages the `CNAME` file), add the required DNS records (`CNAME` for a subdomain or `A`/`AAAA` for an apex domain), and wait for DNS propagation (up to 24 hours) plus automatic HTTPS certificate provisioning.
 
 ## Local Preview
 
