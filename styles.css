@@ -628,67 +628,51 @@ a:hover {
   line-height: 1.7;
 }
 
-/* Principles & Licensing */
-.two-col {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 18px;
+/* Compact Local-First Strip */
+.section-compact {
+  padding-top: 12px;
+  padding-bottom: 28px;
 }
 
-.info-box {
+.trust-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px 28px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 24px;
+  border-radius: 18px;
+  padding: 20px 24px;
   box-shadow: var(--shadow-card);
 }
 
-.info-box h3 {
-  margin: 0 0 10px;
-  font-size: 18px;
-  letter-spacing: -0.015em;
+.trust-item h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
-.info-box p {
-  margin: 0 0 12px;
-  font-size: 14px;
-  color: var(--muted);
-}
-
-.license-table {
-  width: 100%;
-  border-collapse: collapse;
+.trust-item p {
+  margin: 0;
   font-size: 13.5px;
-  margin-top: 8px;
-}
-
-.license-table th,
-.license-table td {
-  text-align: left;
-  padding: 9px 10px;
-  border-bottom: 1px solid var(--line);
-}
-
-.license-table th {
-  font-size: 12px;
+  line-height: 1.55;
   color: var(--muted);
-  font-weight: 650;
 }
 
-.license-table code {
+.trust-item code {
   font-family: var(--font-mono);
   font-size: 12px;
   background: var(--surface-soft);
-  padding: 2px 6px;
-  border-radius: 6px;
+  padding: 1px 5px;
+  border-radius: 5px;
 }
 
 /* Footer */
 .site-footer {
-  margin-top: 24px;
-  padding: 28px 0 42px;
+  margin-top: 16px;
+  padding: 24px 0 38px;
   border-top: 1px solid var(--line);
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--muted);
 }
 
@@ -696,8 +680,19 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px 24px;
+}
+
+.footer-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.footer-license {
+  font-size: 12px;
+  opacity: 0.85;
 }
 
 .footer-links {

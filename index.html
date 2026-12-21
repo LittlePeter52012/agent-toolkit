@@ -88,7 +88,7 @@
         <a href="#toolkit" data-i18n="navToolkit">Toolkit</a>
         <a href="#watchdog" data-i18n="navWatchdog">How Watchdog Works</a>
         <a href="#quickstart" data-i18n="navStart">Quick Start</a>
-        <a href="#trust" data-i18n="navTrust">Privacy &amp; License</a>
+        <a href="#trust" data-i18n="navTrust">Local-First</a>
       </nav>
       <div class="header-actions">
         <div class="lang-toggle" role="group" aria-label="Language">
@@ -247,53 +247,20 @@ agent-sync status</code></pre>
       </div>
     </section>
 
-    <section class="section" id="trust">
+    <section class="section section-compact" id="trust" aria-label="Local-first boundaries">
       <div class="container">
-        <div class="section-head">
-          <p class="section-eyebrow" data-i18n="trustEyebrow">Privacy &amp; Open-Source Attribution</p>
-          <h2 data-i18n="trustTitle">Built in the open, respectful of your boundaries</h2>
-        </div>
-
-        <div class="two-col">
-          <div class="info-box">
-            <h3 data-i18n="privacyTitle">Your configuration always stays yours</h3>
-            <p data-i18n="privacyP1">Public repositories contain only generic tools and clean starter templates. Running `agent-sync init` creates an empty private Hub (~/.config/agent-hub) on your own machine without enabling any third-party MCP or rule automatically.</p>
-            <p data-i18n="privacyP2">Credentials remain inside each product's own authentication store. Local CLIs and MCP definitions keep execution location and external API destinations transparent.</p>
+        <div class="trust-strip">
+          <div class="trust-item">
+            <h3 data-i18n="trust1Title">Private Hub stays local</h3>
+            <p data-i18n="trust1Body">Public repos ship only generic CLIs and starter templates. <code>agent-sync init</code> creates an empty local Hub without enabling anything behind your back.</p>
           </div>
-          <div class="info-box">
-            <h3 data-i18n="licenseTitle">Clear authorship &amp; open-source licensing</h3>
-            <p data-i18n="licenseP1">Created and maintained by LittlePeter52012. Core synchronization and supervision tools use AGPL-3.0-only to ensure open attribution and prevent closed-source appropriation; this site uses Apache-2.0 with mandatory NOTICE attribution.</p>
-            <table class="license-table">
-              <thead>
-                <tr>
-                  <th data-i18n="thProject">Component</th>
-                  <th data-i18n="thLicense">License</th>
-                  <th data-i18n="thScope">Attribution &amp; Rights</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><a href="https://github.com/LittlePeter52012/agent-sync" target="_blank" rel="noopener">agent-sync</a></td>
-                  <td><code>AGPL-3.0-only</code></td>
-                  <td data-i18n="licSync">Strong copyleft + copyright notice</td>
-                </tr>
-                <tr>
-                  <td><a href="https://github.com/LittlePeter52012/agent-watchdog" target="_blank" rel="noopener">agent-watchdog</a></td>
-                  <td><code>AGPL-3.0-only</code></td>
-                  <td data-i18n="licWatch">Strong copyleft + copyright notice</td>
-                </tr>
-                <tr>
-                  <td><a href="https://github.com/LittlePeter52012/skill-router" target="_blank" rel="noopener">skill-router</a></td>
-                  <td><code>MIT</code></td>
-                  <td data-i18n="licRouter">Permissive + copyright notice</td>
-                </tr>
-                <tr>
-                  <td><a href="https://github.com/LittlePeter52012/agent-toolkit" target="_blank" rel="noopener">Toolkit Website</a></td>
-                  <td><code>Apache-2.0</code></td>
-                  <td data-i18n="licSite">Permissive + mandatory NOTICE file</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="trust-item">
+            <h3 data-i18n="trust2Title">Credentials stay put</h3>
+            <p data-i18n="trust2Body">API keys and sign-ins remain inside each agent's own auth store. Local execution and external API destinations stay explicit.</p>
+          </div>
+          <div class="trust-item">
+            <h3 data-i18n="trust3Title">Modular &amp; open source</h3>
+            <p data-i18n="trust3Body">Zero third-party bloat or telemetry. Use any single CLI standalone or link them cleanly across your coding agents.</p>
           </div>
         </div>
       </div>
@@ -302,13 +269,16 @@ agent-sync status</code></pre>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div data-i18n="footerAuthor">Built &amp; maintained by LittlePeter52012 · Local-First Agent Toolkit</div>
+      <div class="footer-meta">
+        <div data-i18n="footerAuthor">Built by LittlePeter52012 · Local-First Agent Toolkit</div>
+        <div class="footer-license" data-i18n="footerLicense">Open source: agent-sync &amp; agent-watchdog (AGPL-3.0-only) · skill-router (MIT) · site (Apache-2.0, NOTICE)</div>
+      </div>
       <div class="footer-links">
         <a href="https://github.com/LittlePeter52012/agent-sync" target="_blank" rel="noopener">agent-sync</a>
         <a href="https://github.com/LittlePeter52012/agent-watchdog" target="_blank" rel="noopener">agent-watchdog</a>
         <a href="https://github.com/LittlePeter52012/skill-router" target="_blank" rel="noopener">skill-router</a>
         <a href="https://github.com/LittlePeter52012/agent-toolkit/blob/main/NOTICE" target="_blank" rel="noopener">NOTICE</a>
-        <a href="https://github.com/LittlePeter52012/agent-toolkit/blob/main/LICENSE" target="_blank" rel="noopener">Apache-2.0</a>
+        <a href="https://github.com/LittlePeter52012/agent-toolkit/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
       </div>
     </div>
   </footer>
