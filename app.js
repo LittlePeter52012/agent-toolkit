@@ -1,5 +1,5 @@
 /* Local-First Agent Toolkit — Data-driven bilingual renderer & accessible interactions */
-const ASSET_VERSION = "20261222b";
+const ASSET_VERSION = "20261222c";
 const UI_COPY = {
   en: {
     navToolkit: "Toolkit",
