@@ -21,7 +21,7 @@
   <meta name="twitter:description" content="Open-source, local-first CLI toolkit for syncing configs across coding agents and supervising long-running agent tasks.">
   <meta name="twitter:image" content="https://agenttools.cc/assets/toolkit-series-en.png">
 
-  <link rel="stylesheet" href="styles.css?v=20261222">
+  <link rel="stylesheet" href="styles.css?v=20261222b">
 
   <!-- Structured Data for Search Engines -->
   <script type="application/ld+json">
@@ -57,7 +57,7 @@
           "operatingSystem": "macOS, Linux",
           "license": "https://www.gnu.org/licenses/agpl-3.0.en.html",
           "url": "https://github.com/LittlePeter52012/agent-watchdog",
-          "description": "Let a second AI supervise your coding agent: wakes your AI reviewer on finish, disconnect, or stall to audit requirements and send missed items back until done."
+          "description": "Two-AI review loop: CLI wakes a second AI reviewer on finish, disconnect, or stall; the supervisor audits requirements per rule, returns gaps to fix, and escalates to you if the same issue fails twice."
         },
         {
           "@type": "SoftwareApplication",
@@ -124,7 +124,7 @@
         <figure class="hero-figure">
           <img
             id="hero-series-img"
-            src="assets/toolkit-series-en.png?v=20261222"
+            src="assets/toolkit-series-en.png?v=20261222b"
             alt="Local-First Agent Toolkit overview: private Agent Hub, agent-sync, agent-watchdog, and optional skill-router"
             width="1600"
             height="760"
@@ -171,7 +171,7 @@
               <div class="pillar-top"><span class="stage-pill">WATCH</span><span class="vis-pill">Open Source · AGPL-3.0</span></div>
               <h3>agent-watchdog</h3>
               <p class="pillar-sub">Two-AI Review &amp; Send-Back Supervisor</p>
-              <p class="pillar-summary">Let a second AI coding agent supervise your worker agent: wakes Agent B on finish, disconnect, or stall to audit every requirement and send missed items back until done.</p>
+              <p class="pillar-summary">CLI wakes a second AI reviewer on finish, disconnect, or stall; the supervisor follows the bundled rule to audit requirements, return missed items, and escalate to you if the same issue fails twice.</p>
             </div>
             <div class="pillar-actions">
               <a class="btn btn-primary btn-sm" href="https://github.com/LittlePeter52012/agent-watchdog" target="_blank" rel="noopener">GitHub Repo</a>
@@ -196,14 +196,14 @@
       <div class="container">
         <div class="section-head">
           <p class="section-eyebrow" data-i18n="watchdogEyebrow">Two-AI Supervision Loop</p>
-          <h2 data-i18n="watchdogTitle">Let a second AI audit the work — and send back anything missed.</h2>
-          <p data-i18n="watchdogSub">Put a second AI subscription to work as your reviewer: when Agent A finishes a round or drops midway, agent-watchdog wakes Agent B to check every requirement against real output and bounce missed items back until everything passes — queueing politely if the reviewer is busy or has a draft.</p>
+          <h2 data-i18n="watchdogTitle">Let a second AI audit the work — return gaps, or escalate.</h2>
+          <p data-i18n="watchdogSub">The CLI only sends a wake cue when Agent A finishes, drops, or stalls (queueing politely if Agent B is busy or has a draft). Agent B then follows the review rule to verify requirements, send missed items back, and either close on pass or escalate to you if the same issue fails twice.</p>
         </div>
         <figure class="spotlight-frame">
           <img
             id="watchdog-story-img"
-            src="assets/agent-watchdog-story-en.png?v=20261222"
-            alt="Two-AI supervision loop: when Agent A finishes or drops, agent-watchdog wakes Agent B to audit requirements and loop missed items back until every check passes"
+            src="assets/agent-watchdog-story-en.png?v=20261222b"
+            alt="Two-AI supervision loop: CLI wakes Agent B on finish or drop; Agent B audits requirements per rule, sends missed items back to re-check, and closes on pass or escalates to you after 2 tries on the same issue"
             width="1600"
             height="760"
             loading="lazy"
@@ -344,14 +344,14 @@ agent-sync status</code></pre>
         "visibilityLabel": { "en": "Open Source · AGPL-3.0", "zh": "开源 · AGPL-3.0" },
         "accent": "teal",
         "name": "agent-watchdog",
-        "subtitle": { "en": "Two-AI Review & Send-Back Supervisor", "zh": "双 AI 盯梢验收与自动打回监军" },
+        "subtitle": { "en": "Two-AI Review & Send-Back Supervisor", "zh": "双 AI 盯梢验收与打回监军" },
         "summary": {
-          "en": "Let a second AI coding agent supervise your worker agent: wakes Agent B on turn finish, disconnect, or stall to audit real deliverables against every requirement and send missed items back until done. Python 3.9+ stdlib CLI, Claude plugin & portable Skill.",
-          "zh": "让第二个 AI 替你盯着干活的 AI：任务一轮结束、掉线或卡住时自动叫醒另一订阅的监军 AI，逐条核对原始需求与真实交付物，有遗漏直接打回继续补完，直到全部通过。纯 Python 3.9+ 标准库 CLI、Claude 插件与可迁移 Skill。"
+          "en": "CLI wakes a second AI reviewer on finish, disconnect, or stall; the supervisor follows the bundled SKILL.md/rule to audit deliverables read-only, send missed items back to re-check, and close on pass or escalate to you after 2 tries on the same issue.",
+          "zh": "CLI 在干活 AI 结束、掉线或卡住时发唤醒线索；另一订阅的监军 AI 按内置 SKILL.md/规则只读核验每条需求，有漏项打回原会话修后复验，全部通过即结案，同一问题打回 2 次仍未解则升级交给你。"
         },
         "highlights": {
-          "en": ["Wakes a 2nd AI to audit requirements & loop missed items back", "Turn-completion hooks + 2-min local read-only disconnect/stall probe", "Draft-safe queueing in cmux 2.0+; portable SKILL.md works standalone"],
-          "zh": ["叫醒第二个 AI 独立核对需求，有漏项直接打回原会话返工", "轮次结束钩子 + 每 2 分钟本地只读探活，捕获断连与停滞", "cmux 2.0+ 支持草稿保护自动唤醒；脱离 cmux 亦可复用可迁移 Skill"]
+          "en": ["Clear split: CLI wakes on hook/probe; Supervisor AI audits & returns gaps", "Bounded loop: closes on pass or escalates to you after 2 tries per issue", "Draft-safe queueing in cmux 2.0+; portable SKILL.md works standalone"],
+          "zh": ["职责清晰：CLI 钩子+本地探活唤醒，监军 AI 按规则核验并打回", "有界收口：全部通过结案，同一问题打回 2 次仍未解即升级交用户", "cmux 2.0+ 支持草稿保护自动唤醒；脱离 cmux 亦可复用可迁移 Skill"]
         },
         "primaryUrl": "https://github.com/LittlePeter52012/agent-watchdog",
         "primaryLabel": { "en": "★ Star on GitHub", "zh": "★ GitHub 仓库" },
@@ -434,6 +434,6 @@ agent-sync status</code></pre>
     ]
   }
   </script>
-  <script type="module" src="app.js?v=20261222"></script>
+  <script type="module" src="app.js?v=20261222b"></script>
 </body>
 </html>

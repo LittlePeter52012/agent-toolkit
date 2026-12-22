@@ -1,5 +1,5 @@
 /* Local-First Agent Toolkit — Data-driven bilingual renderer & accessible interactions */
-const ASSET_VERSION = "20261222";
+const ASSET_VERSION = "20261222b";
 const UI_COPY = {
   en: {
     navToolkit: "Toolkit",
@@ -19,9 +19,9 @@ const UI_COPY = {
     toolkitTitle: "Every piece works on its own — and clicks together cleanly",
     toolkitSub: "Start with whichever friction hurts most today. Keep your private configuration on your own machine while open-source tools handle syncing, supervision, and skill discovery.",
     watchdogEyebrow: "Two-AI Supervision Loop",
-    watchdogTitle: "Let a second AI audit the work — and send back anything missed.",
-    watchdogSub: "Put a second AI subscription to work as your reviewer: when Agent A finishes a round or drops midway, agent-watchdog wakes Agent B to check every requirement against real output and bounce missed items back until everything passes — queueing politely if the reviewer is busy or has a draft.",
-    watchdogAlt: "Two-AI supervision loop: when Agent A finishes or drops, agent-watchdog wakes Agent B to audit requirements and loop missed items back until every check passes",
+    watchdogTitle: "Let a second AI audit the work — return gaps, or escalate.",
+    watchdogSub: "The CLI only sends a wake cue when Agent A finishes, drops, or stalls (queueing politely if Agent B is busy or has a draft). Agent B then follows the review rule to verify requirements, send missed items back, and either close on pass or escalate to you if the same issue fails twice.",
+    watchdogAlt: "Two-AI supervision loop: CLI wakes Agent B on finish or drop; Agent B audits requirements per rule, sends missed items back to re-check, and closes on pass or escalates to you after 2 tries on the same issue",
     startEyebrow: "Quick Start",
     startTitle: "Pick the workflow you need first",
     startSub: "Real, copy-ready commands. Every write operation supports a dry-run preview first.",
@@ -54,9 +54,9 @@ const UI_COPY = {
     toolkitTitle: "每件工具都能单独上场，也能自然连成一套",
     toolkitSub: "从你当下最头疼的那一步开始即可。私人规则与凭据留在自己电脑里，开源 CLI 负责跨端分发、长任务守护与技能路由。",
     watchdogEyebrow: "双 AI 监军闭环",
-    watchdogTitle: "让另一个 AI 替你盯梢验收，有漏项自动打回返工",
-    watchdogSub: "用两套 AI 订阅分工协作：AI A 干完一轮或中途掉线时，agent-watchdog 自动叫醒 AI B 对照原始需求逐条核对真实交付物，发现遗漏或硬伤直接打回原会话继续补完，直到全部通过才结案（若监军正忙或有草稿则排队等候，绝不乱敲字）。",
-    watchdogAlt: "双 AI 监军闭环图：AI A 干完一轮或掉线时，agent-watchdog 自动叫醒 AI B 逐条核对需求，有漏项自动打回返工直到全部通过",
+    watchdogTitle: "让另一个 AI 替你盯梢验收，有漏项按规则打回复验",
+    watchdogSub: "CLI 仅在 AI A 结束、掉线或卡住时发送唤醒线索（若监军正忙或有草稿则排队等候）；监军 AI 按内置规则逐条核对需求与交付物，有遗漏则打回原会话修后复验——全部通过即结案，同一问题打回 2 次仍未解决则停手升级交给你。",
+    watchdogAlt: "双 AI 监军闭环图：CLI 在 AI A 结束或掉线时唤醒 AI B，监军 AI 按规则逐条核对需求，有漏项打回修后复验，全部通过结案或同错 2 次升级交用户",
     startEyebrow: "快速上手",
     startTitle: "按你的使用场景直接开始",
     startSub: "以下均为可直接执行的真实命令，写入前均支持只读预览。",

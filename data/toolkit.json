@@ -87,20 +87,20 @@
       "visibilityLabel": { "en": "Open Source · AGPL-3.0", "zh": "开源 · AGPL-3.0" },
       "accent": "teal",
       "name": "agent-watchdog",
-      "subtitle": { "en": "Two-AI Review & Send-Back Supervisor", "zh": "双 AI 盯梢验收与自动打回监军" },
+      "subtitle": { "en": "Two-AI Review & Send-Back Supervisor", "zh": "双 AI 盯梢验收与打回监军" },
       "summary": {
-        "en": "Let a second AI coding agent supervise your worker agent: wakes Agent B on turn finish, disconnect, or stall to audit real deliverables against every requirement and send missed items back until done. Python 3.9+ stdlib CLI, Claude plugin & portable Skill.",
-        "zh": "让第二个 AI 替你盯着干活的 AI：任务一轮结束、掉线或卡住时自动叫醒另一订阅的监军 AI，逐条核对原始需求与真实交付物，有遗漏直接打回继续补完，直到全部通过。纯 Python 3.9+ 标准库 CLI、Claude 插件与可迁移 Skill。"
+        "en": "CLI wakes a second AI reviewer on finish, disconnect, or stall; the supervisor follows the bundled SKILL.md/rule to audit deliverables read-only, send missed items back to re-check, and close on pass or escalate to you after 2 tries on the same issue.",
+        "zh": "CLI 在干活 AI 结束、掉线或卡住时发唤醒线索；另一订阅的监军 AI 按内置 SKILL.md/规则只读核验每条需求，有漏项打回原会话修后复验，全部通过即结案，同一问题打回 2 次仍未解则升级交给你。"
       },
       "highlights": {
         "en": [
-          "Wakes a 2nd AI to audit requirements & loop missed items back",
-          "Turn-completion hooks + 2-min local read-only disconnect/stall probe",
+          "Clear split: CLI wakes on hook/probe; Supervisor AI audits & returns gaps",
+          "Bounded loop: closes on pass or escalates to you after 2 tries per issue",
           "Draft-safe queueing in cmux 2.0+; portable SKILL.md works standalone"
         ],
         "zh": [
-          "叫醒第二个 AI 独立核对需求，有漏项直接打回原会话返工",
-          "轮次结束钩子 + 每 2 分钟本地只读探活，捕获断连与停滞",
+          "职责清晰：CLI 钩子+本地探活唤醒，监军 AI 按规则核验并打回",
+          "有界收口：全部通过结案，同一问题打回 2 次仍未解即升级交用户",
           "cmux 2.0+ 支持草稿保护自动唤醒；脱离 cmux 亦可复用可迁移 Skill"
         ]
       },
