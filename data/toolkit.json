@@ -52,7 +52,7 @@
       "order": 2,
       "stage": { "en": "SYNC", "zh": "同步" },
       "visibility": "public",
-      "visibilityLabel": { "en": "Open Source · Apache-2.0 (main)", "zh": "开源 · Apache-2.0（main）" },
+      "visibilityLabel": { "en": "Open Source · Apache-2.0", "zh": "开源 · Apache-2.0" },
       "accent": "blue",
       "name": "agent-sync",
       "subtitle": { "en": "Cross-Agent Config Control Plane", "zh": "跨端配置同步引擎" },
@@ -76,15 +76,15 @@
       "repo": "LittlePeter52012/agent-sync",
       "primaryUrl": "https://github.com/LittlePeter52012/agent-sync",
       "primaryLabel": { "en": "★ Star on GitHub", "zh": "★ GitHub 仓库" },
-      "secondaryUrl": "https://github.com/LittlePeter52012/agent-sync/releases",
-      "secondaryLabel": { "en": "Releases (v1.15.0: MIT)", "zh": "历史发布（v1.15.0 为 MIT）" }
+      "secondaryUrl": "https://github.com/LittlePeter52012/agent-sync#60-second-quick-start",
+      "secondaryLabel": { "en": "Quick Start", "zh": "快速开始" }
     },
     {
       "id": "agent-watchdog",
       "order": 3,
       "stage": { "en": "WATCH", "zh": "守护" },
       "visibility": "public",
-      "visibilityLabel": { "en": "Open Source · Apache-2.0 (main)", "zh": "开源 · Apache-2.0（main）" },
+      "visibilityLabel": { "en": "Open Source · Apache-2.0", "zh": "开源 · Apache-2.0" },
       "accent": "teal",
       "name": "agent-watchdog",
       "subtitle": { "en": "Two-AI Review & Send-Back Supervisor", "zh": "双 AI 盯梢验收与打回监军" },
@@ -108,8 +108,8 @@
       "repo": "LittlePeter52012/agent-watchdog",
       "primaryUrl": "https://github.com/LittlePeter52012/agent-watchdog",
       "primaryLabel": { "en": "★ Star on GitHub", "zh": "★ GitHub 仓库" },
-      "secondaryUrl": "https://github.com/LittlePeter52012/agent-watchdog/releases",
-      "secondaryLabel": { "en": "Releases (v0.2.1: AGPL-3.0)", "zh": "历史发布（v0.2.1 为 AGPL-3.0）" }
+      "secondaryUrl": "https://github.com/LittlePeter52012/agent-watchdog#60-second-quick-start",
+      "secondaryLabel": { "en": "Quick Start", "zh": "快速开始" }
     },
     {
       "id": "skill-router",
