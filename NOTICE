@@ -1,14 +1,13 @@
 Local-First Agent Toolkit Website
 Copyright 2026 LittlePeter52012 (https://github.com/LittlePeter52012)
 
-This website and its original visual assets, layout, and catalog schema are
-created and maintained by LittlePeter52012.
+Original repository: https://github.com/LittlePeter52012/agent-toolkit
+Website: https://agenttools.cc/
 
-When redistributing or adapting this site under the Apache License, Version 2.0,
-you must retain this NOTICE file and attribution to LittlePeter52012.
+This NOTICE file is provided for informational purposes under Section 4(d)
+of the Apache License, Version 2.0, and does not modify the License.
 
-Individual open-source tools linked from this catalog remain under their own
-respective licenses:
-- agent-sync: Apache-2.0 + NOTICE (https://github.com/LittlePeter52012/agent-sync)
-- agent-watchdog: Apache-2.0 + NOTICE (https://github.com/LittlePeter52012/agent-watchdog)
+Linked repositories carry their own licenses on their respective branches and tags:
+- agent-sync: Apache-2.0 on main; earlier release tags keep each tag's LICENSE (https://github.com/LittlePeter52012/agent-sync)
+- agent-watchdog: Apache-2.0 on main; earlier release tags keep each tag's LICENSE (https://github.com/LittlePeter52012/agent-watchdog)
 - skill-router: MIT (https://github.com/LittlePeter52012/skill-router)
