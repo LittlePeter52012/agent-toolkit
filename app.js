@@ -1,4 +1,5 @@
 /* Local-First Agent Toolkit — Data-driven bilingual renderer & accessible interactions */
+const ASSET_VERSION = "20261222";
 const UI_COPY = {
   en: {
     navToolkit: "Toolkit",
@@ -242,12 +243,12 @@ function applyLanguage(lang) {
 
   const heroImg = document.getElementById("hero-series-img");
   if (heroImg) {
-    heroImg.src = lang === "zh" ? "assets/toolkit-series-zh.png" : "assets/toolkit-series-en.png";
+    heroImg.src = (lang === "zh" ? "assets/toolkit-series-zh.png" : "assets/toolkit-series-en.png") + `?v=${ASSET_VERSION}`;
     heroImg.alt = copy.heroAlt;
   }
   const watchImg = document.getElementById("watchdog-story-img");
   if (watchImg) {
-    watchImg.src = lang === "zh" ? "assets/agent-watchdog-story-zh.png" : "assets/agent-watchdog-story-en.png";
+    watchImg.src = (lang === "zh" ? "assets/agent-watchdog-story-zh.png" : "assets/agent-watchdog-story-en.png") + `?v=${ASSET_VERSION}`;
     watchImg.alt = copy.watchdogAlt;
   }
 
@@ -267,7 +268,7 @@ async function init() {
     try { toolkitData = JSON.parse(bootstrap.textContent); } catch (_) {}
   }
   try {
-    const resp = await fetch("./data/toolkit.json", { cache: "no-cache" });
+    const resp = await fetch(`./data/toolkit.json?v=${ASSET_VERSION}`, { cache: "no-cache" });
     if (resp.ok) {
       toolkitData = await resp.json();
     }
