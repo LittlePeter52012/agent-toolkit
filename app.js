@@ -1,5 +1,5 @@
 /* Local-First Agent Toolkit — Data-driven bilingual renderer & accessible interactions */
-const ASSET_VERSION = "20261222c";
+const ASSET_VERSION = "20261222d";
 const UI_COPY = {
   en: {
     navToolkit: "Toolkit",
@@ -34,7 +34,7 @@ const UI_COPY = {
     trust3Title: "Modular & open source",
     trust3Body: "Zero third-party bloat or telemetry. Use any single CLI standalone or link them cleanly across your coding agents.",
     footerPrefix: "Built by",
-    footerLicense: "Open source: agent-sync & agent-watchdog (AGPL-3.0-only) · skill-router (MIT) · site (Apache-2.0, NOTICE)",
+    footerLicense: "Open source: Apache-2.0 + NOTICE (agent-sync, agent-watchdog, site) · MIT (skill-router)",
   },
   zh: {
     navToolkit: "工具套件",
@@ -69,7 +69,7 @@ const UI_COPY = {
     trust3Title: "模块化开源",
     trust3Body: "零第三方臃肿依赖与遥测；可任选单件独立使用，也可按需组合成整套工作流。",
     footerPrefix: "作者",
-    footerLicense: "开源协议：agent-sync / agent-watchdog（AGPL-3.0-only）· skill-router（MIT）· 官网（Apache-2.0 / NOTICE）",
+    footerLicense: "开源协议：Apache-2.0 + NOTICE（agent-sync / agent-watchdog / 官网）· MIT（skill-router）",
   },
 };
 

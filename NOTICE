@@ -9,6 +9,6 @@ you must retain this NOTICE file and attribution to LittlePeter52012.
 
 Individual open-source tools linked from this catalog remain under their own
 respective licenses:
-- agent-sync: AGPL-3.0-only (https://github.com/LittlePeter52012/agent-sync)
-- agent-watchdog: AGPL-3.0-only (https://github.com/LittlePeter52012/agent-watchdog)
+- agent-sync: Apache-2.0 + NOTICE (https://github.com/LittlePeter52012/agent-sync)
+- agent-watchdog: Apache-2.0 + NOTICE (https://github.com/LittlePeter52012/agent-watchdog)
 - skill-router: MIT (https://github.com/LittlePeter52012/skill-router)
